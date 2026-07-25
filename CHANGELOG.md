@@ -5,6 +5,24 @@ All notable changes to this package are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-07-25
+
+### Added
+
+- `GameObjectExtensions.RefreshLayoutRecursively()` — force-rebuilds every nested `LayoutGroup`
+  found in the hierarchy (this object and all descendants), innermost first. Unlike `RefreshLayout`,
+  this also settles nested layout groups (e.g. a horizontal group of vertical groups), where
+  rebuilding only the outer group leaves stale sizing on the inner ones.
+- `GridLayoutGroupExtensions` (new class): `FitCells(rows, columns, padding, spacing, rect)` — sets
+  `cellSize` so exactly `rows` × `columns` cells fill `rect`, accounting for padding (per edge) and
+  spacing (between cells). No-op when `rows` or `columns` is not positive.
+- `RectTransformExtensions` (new class): `TryGetLocalPoint(PointerEventData, out Vector2)` — wraps
+  `RectTransformUtility.ScreenPointToLocalPointInRectangle` using the event's own
+  `pressEventCamera`; returns `false` when either argument is `null`.
+- `StringExtensions.TryExtractBetween(open, close, out result)` — extracts the substring between
+  the first `open` and the following `close` delimiter character; returns `false` when a delimiter
+  is missing, `close` occurs before `open`, or the extracted span is empty.
+
 ## [1.2.0] - 2026-07-19
 
 ### Added

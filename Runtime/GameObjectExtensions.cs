@@ -97,5 +97,19 @@ namespace KidzDev.Unity.Extensions
             if (gameObject.transform is RectTransform rectTransform)
                 LayoutRebuilder.ForceRebuildLayoutImmediate(rectTransform);
         }
+
+        /// <summary>
+        /// Forces an immediate UGUI layout rebuild on every <see cref="LayoutGroup"/> found in this GameObject's
+        /// hierarchy (itself and all descendants), innermost first. Unlike <see cref="RefreshLayout"/>, this
+        /// also settles nested layout groups (e.g. a horizontal group of vertical groups), where rebuilding only
+        /// the outer group leaves stale sizing on the inner ones.
+        /// </summary>
+        public static void RefreshLayoutRecursively(this GameObject gameObject)
+        {
+            LayoutGroup[] layoutGroups = gameObject.GetComponentsInChildren<LayoutGroup>();
+
+            for (int i = layoutGroups.Length - 1; i >= 0; i--)
+                LayoutRebuilder.ForceRebuildLayoutImmediate(layoutGroups[i].GetComponent<RectTransform>());
+        }
     }
 }

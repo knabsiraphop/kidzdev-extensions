@@ -206,6 +206,31 @@ namespace KidzDev.Unity.Extensions
         }
 
         /// <summary>
+        /// Extracts the substring between the first <paramref name="open"/> and the following
+        /// <paramref name="close"/> (e.g. <c>"pick [itemId] up".TryExtractBetween('[', ']', out var id)</c>
+        /// yields <c>"itemId"</c>). Returns <c>false</c> when either delimiter is missing, when
+        /// <paramref name="close"/> occurs before <paramref name="open"/>, or when the extracted span is empty.
+        /// </summary>
+        public static bool TryExtractBetween(this string value, char open, char close, out string result)
+        {
+            result = string.Empty;
+
+            if (string.IsNullOrEmpty(value))
+                return false;
+
+            int openIndex = value.IndexOf(open);
+            if (openIndex < 0)
+                return false;
+
+            int closeIndex = value.IndexOf(close, openIndex + 1);
+            if (closeIndex < 0 || closeIndex == openIndex + 1)
+                return false;
+
+            result = value.Substring(openIndex + 1, closeIndex - openIndex - 1);
+            return true;
+        }
+
+        /// <summary>
         /// A deterministic 32-bit hash (FNV-1a) that is stable across runs and platforms — unlike
         /// <see cref="string.GetHashCode()"/>, which is randomised per process. Safe for save keys, stable
         /// IDs, and content addressing. Returns 0 for <c>null</c>.

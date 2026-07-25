@@ -1,10 +1,11 @@
 # KidzDev Unity Extensions
 
-Handy C# / Unity extension methods — strings, collections, dictionaries, numerics, date & time, GameObjects, Animators, Cameras, and ScrollRects.
+Handy C# / Unity extension methods — strings, collections, dictionaries, numerics, date & time, GameObjects, Animators, Cameras, ScrollRects, GridLayoutGroups, and RectTransforms.
 
 A small, focused set of `static` extension classes you can drop into any Unity 6000.0+
 project and grow over time. Its only assembly reference is `UnityEngine.UI` (a default
-Unity package), used by `GameObjectExtensions.RefreshLayout`.
+Unity package), used by `GameObjectExtensions`' layout helpers, `ScrollRectExtensions`, and
+`GridLayoutGroupExtensions`.
 
 ## Installation
 
@@ -15,7 +16,7 @@ Install via the Unity Package Manager using a Git URL pinned to a release tag:
 3. Enter:
 
    ```
-   https://github.com/knabsiraphop/kidzdev-unity-extensions.git#v1.2.0
+   https://github.com/knabsiraphop/kidzdev-unity-extensions.git#v1.3.0
    ```
 
 Or add it directly to `Packages/manifest.json`:
@@ -23,7 +24,7 @@ Or add it directly to `Packages/manifest.json`:
 ```json
 {
   "dependencies": {
-    "com.kidzdev.unity.extensions": "https://github.com/knabsiraphop/kidzdev-unity-extensions.git#v1.2.0"
+    "com.kidzdev.unity.extensions": "https://github.com/knabsiraphop/kidzdev-unity-extensions.git#v1.3.0"
   }
 }
 ```
@@ -55,6 +56,7 @@ All methods live in the `KidzDev.Unity.Extensions` namespace and the auto-refere
 | `TryToEnum<TEnum>(out result, ignoreCase?)` / `ToEnumOrDefault<TEnum>(fallback, ignoreCase?)` | Safe enum parsing |
 | `WithColor(color)` | Wrap in a rich-text `<color>` tag |
 | `NormalizeNewlines(newline?)` | Collapse `\r\n` / `\r` / Unicode line separators to one form |
+| `TryExtractBetween(open, close, out result)` | Extract the substring between two delimiter characters |
 | `GetStableHashCode()` | Deterministic FNV-1a hash — stable across runs and platforms |
 
 ---
@@ -205,6 +207,7 @@ string text = rt.Unit == RelativeTimeUnit.JustNow
 | `IsInLayerMask(LayerMask)` | Safe bit-mask layer test |
 | `GetPath()` | Full hierarchy path: `"Canvas/Panel/Button"` |
 | `RefreshLayout()` | Force immediate UGUI `LayoutRebuilder` pass |
+| `RefreshLayoutRecursively()` | Force immediate `LayoutRebuilder` pass on every nested `LayoutGroup`, innermost first |
 
 ---
 
@@ -240,6 +243,26 @@ string text = rt.Unit == RelativeTimeUnit.JustNow
 | `ScrollVertical(delta)` / `ScrollHorizontal(delta)` | Apply a normalized delta to the scroll position, clamped to `[0, 1]` |
 | `ScrollToTop()` / `ScrollToBottom()` | Snap `verticalNormalizedPosition` to `1` / `0` |
 | `ScrollToLeft()` / `ScrollToRight()` | Snap `horizontalNormalizedPosition` to `0` / `1` |
+
+---
+
+### GridLayoutGroup
+
+**`GridLayoutGroupExtensions`**
+
+| Method | Description |
+|---|---|
+| `FitCells(rows, columns, padding, spacing, rect)` | Set `cellSize` so exactly `rows` × `columns` cells fill `rect`; no-op when `rows`/`columns` <= 0 |
+
+---
+
+### RectTransform
+
+**`RectTransformExtensions`**
+
+| Method | Description |
+|---|---|
+| `TryGetLocalPoint(PointerEventData, out Vector2)` | Convert a pointer event's screen position to a local point via its own `pressEventCamera`; `false` on null args |
 
 ---
 
